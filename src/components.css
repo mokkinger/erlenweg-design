@@ -50,7 +50,7 @@ dialog::backdrop{background:#0009}
 .cal button.in{background:var(--accent-container);color:var(--on-container)}.cal button.end{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-pill)}
 .swatch{border-radius:var(--radius-m);height:72px;border:var(--bw) solid var(--outline);cursor:pointer;width:100%}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:10px 12px 10px 0;border-bottom:var(--bw) solid var(--outline);font-weight:400}th{color:var(--muted);font-size:var(--fs-caption)}.scroll{overflow-x:auto}
-.hero-num{font-family:var(--font-head);font-size:clamp(40px,11vw,calc(var(--fs-hero) * 1.5));font-weight:var(--w-head);letter-spacing:calc(var(--ls-head) * 2);line-height:1.05;background:linear-gradient(100deg,var(--gradient-from),var(--gradient-via) 60%,var(--gradient-to));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-num{font-family:var(--font-head);font-size:clamp(40px,11vw,calc(var(--fs-hero) * 1.5));font-weight:var(--w-head);letter-spacing:calc(var(--ls-head) * 2);line-height:1.2;padding-bottom:.08em;background:linear-gradient(100deg,var(--gradient-from),var(--gradient-via) 60%,var(--gradient-to));-webkit-background-clip:text;background-clip:text;color:transparent}
 .flowline{stroke-dasharray:2 9;animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-22}}
 .dot{width:100%;height:44px;background:var(--sunken);border-radius:var(--radius-pill);position:relative;cursor:pointer;border:0}
 .dot i{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:var(--accent);transition:left var(--d) var(--e)}.dot.go i{left:calc(100% - 36px)}
