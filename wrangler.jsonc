@@ -3,6 +3,7 @@
   "compatibility_date": "2025-01-01",
   "assets": { "directory": "dist" },
   "build": { "command": "python3 src/build.py" },
+  "routes": [{ "pattern": "design.erlenwegonline.org", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
   "previews": {}
