@@ -1,0 +1,43 @@
+{
+  "$description": "Bedeutungen im hellen Modus. Muss dieselben Namen haben wie dark.",
+  "color": {
+    "$type": "color",
+    "bg": { "$value": "{palette.neutral.25}" },
+    "surface": { "$value": "{palette.neutral.0}" },
+    "sunken": { "$value": "{palette.neutral.75}" },
+    "outline": { "$value": "{palette.neutral.125}" },
+    "outline-strong": { "$value": "{palette.neutral.200}" },
+    "text": { "$value": "{palette.neutral.800}" },
+    "muted": { "$value": "{palette.neutral.525}" },
+    "disabled": { "$value": "{palette.neutral.325}" },
+    "accent": { "$value": "{palette.blue.475}" },
+    "on-accent": { "$value": "{palette.neutral.0}" },
+    "accent-container": { "$value": "{palette.blue.75}" },
+    "on-container": { "$value": "{palette.blue.650}" },
+    "data-solar": { "$value": "{palette.sky.425}" },
+    "data-house": { "$value": "{palette.neutral.700}" },
+    "data-heatpump": { "$value": "{palette.violet.425}" },
+    "data-boiler": { "$value": "{palette.red.425}" },
+    "data-pool": { "$value": "{palette.green.450}" },
+    "data-grid": { "$value": "{palette.neutral.350}" },
+    "ok": { "$value": "{palette.green.500}" },
+    "ok-bg": { "$value": "{palette.green.50}" },
+    "warn": { "$value": "{palette.orange.525}" },
+    "warn-bg": { "$value": "{palette.orange.50}" },
+    "error": { "$value": "{palette.red.525}" },
+    "error-bg": { "$value": "{palette.red.75}" },
+    "gradient-from": { "$value": "{palette.blue.425}" },
+    "gradient-via": { "$value": "{palette.violet.450}" },
+    "gradient-to": { "$value": "{palette.pink.425}" }
+  },
+  "glass": {
+    "$type": "color",
+    "tile": { "$value": "{palette.white-alpha.62}" },
+    "edge": { "$value": "{palette.white-alpha.95}" },
+    "hairline": { "$value": "{palette.ink-alpha.08}" },
+    "shade": { "$value": "{palette.ink-alpha.09}" },
+    "glow-1": { "$value": "{palette.blue.150}" },
+    "glow-2": { "$value": "{palette.violet.100}" },
+    "glow-3": { "$value": "{palette.teal.75}" }
+  }
+}
