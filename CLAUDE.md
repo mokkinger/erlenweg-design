@@ -1,6 +1,6 @@
 # Erlenweg Design
 
-- Quelle aller Werte ist `src/tokens.json`. Keine festen Farben, Radien oder Schriften in Komponenten.
+- Quelle aller Werte ist `tokens/` (Aufbau im README). `src/tokens.css` und `src/tokens.json` sind erzeugt. Neue Farbe: zuerst Rohwert in die Palette, dann Bedeutung in dark und light. Bausteine nutzen nur Bedeutungen. Keine festen Farben, Radien oder Schriften in Komponenten.
 - Ablauf: Vorschau im Chat (`preview.html` als Artifact), nach Marks OK auf `main`. Cloudflare veröffentlicht von allein. Keine eigene Teststufe.
 - Arbeit läuft über Linear (Team Erlenweg, Projekt Design System).
 - Nur erfundene Beispieldaten, keine Secrets.

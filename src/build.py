@@ -1,7 +1,7 @@
-import json,pathlib,runpy
+import json,pathlib
+import tokens
 s=pathlib.Path(__file__).parent; out=s.parent/'dist'; out.mkdir(exist_ok=True)
-runpy.run_path(str(s/'tokens.py'))
-tj=json.loads((s/'tokens.json').read_text())
+tj=tokens.schreibe()
 css=(s/'tokens.css').read_text()+(s/'components.css').read_text()
 js=((s/'werkstatt.js').read_text()+(s/'tiles.js').read_text()+(s/'app.js').read_text()).replace('/*TOKENS*/null',json.dumps(tj,ensure_ascii=False))
 head='<title>Erlenweg Design</title>\n<meta name="claude:search" content="Designsystem für das Haus Erlenweg: Farben, Schrift, Masse, Bewegung, Bausteine, Diagramme und Energiefluss, mit Werkstatt zum Ausprobieren der Tokens.">\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&family=Inter:wght@300..700&family=Manrope:wght@300..700&family=DM+Sans:wght@300..700&family=Figtree:wght@300..700&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Source+Serif+4:wght@300..700&family=Fraunces:wght@300..700&display=swap">\n'
