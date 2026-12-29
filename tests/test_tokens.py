@@ -15,9 +15,8 @@ class Tokens(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit,text): tokens.baue(self.ordner)
 
     def test_erzeugte_dateien_sind_aktuell(self):
-        css,flat=tokens.baue()
-        self.assertEqual(css,(root/'src/tokens.css').read_text())
-        self.assertEqual(flat,json.loads((root/'src/tokens.json').read_text()))
+        for pfad,inhalt in tokens.dateien()[1].items():
+            self.assertEqual(inhalt,(root/pfad).read_text(),f'{pfad} ist veraltet: python3 src/build.py ausführen')
     def test_unbekannter_verweis(self):
         self.aendere('dark',lambda d:d['color']['accent'].update({'$value':'{palette.blue.999}'})); self.bricht_ab('blue.999')
     def test_rohwert_statt_verweis(self):
