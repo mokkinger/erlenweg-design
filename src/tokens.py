@@ -67,9 +67,12 @@ def tailwind(flat):
     z+=[f"--radius-{n.removeprefix('radius-')}: var(--{n});" for n in flat['radius']]
     z+=[f'--spacing-{n}: var(--{n});' for n in flat['space']]
     z+=[f"--text-{n.removeprefix('fs-')}: var(--{n});" for g in ('size','shape') for n in flat[g] if n.startswith('fs-')]
-    z+=[f"--font-weight-{n.removeprefix('w-')}: var(--{n});" for g in ('font','shape') for n in flat[g] if n.startswith('w-')]
+    # w-head heisst als Klasse font-heading, weil font-head schon die Schriftart ist
+    z+=[f"--font-weight-{'heading' if n=='w-head' else n.removeprefix('w-')}: var(--{n});" for g in ('font','shape') for n in flat[g] if n.startswith('w-')]
     z+=['--font-sans: var(--font);','--font-head: var(--font-head);','--font-mono: var(--font-mono);']
     z+=['--ease-base: var(--ease);','--ease-spring: var(--ease-spring);']
+    klassen=[re.sub(r'^--(font-weight|font|color|radius|spacing|text|ease)-',lambda m:('font' if 'font' in m[1] else m[1])+'-',x.split(':')[0]) for x in z]
+    if doppelt:={k for k in klassen if klassen.count(k)>1}: raise SystemExit('Tailwind-Klasse doppelt: '+', '.join(sorted(doppelt)))
     return '/* Erzeugt aus tokens/. Nicht von Hand aendern. Nach tailwindcss und tokens.css importieren. */\n@theme inline reference {\n'+''.join(f'  {x}\n' for x in z)+'}\n'
 
 def skript(flat):

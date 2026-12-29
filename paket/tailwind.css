@@ -55,7 +55,7 @@
   --text-caption: var(--fs-caption);
   --text-kpi: var(--fs-kpi);
   --font-weight-body: var(--w-body);
-  --font-weight-head: var(--w-head);
+  --font-weight-heading: var(--w-head);
   --font-weight-num: var(--w-num);
   --font-weight-say: var(--w-say);
   --font-sans: var(--font);
