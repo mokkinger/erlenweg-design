@@ -1,4 +1,4 @@
-"""Liest tokens/ (W3C-Format, DTCG 2025.10) und erzeugt src/tokens.css und src/tokens.json.
+"""Liest tokens/ (W3C-Format, DTCG 2025.10) und erzeugt src/tokens.css, src/tokens.json und das Paket in paket/.
 
 Zwei Ebenen: palette.tokens.json enthält Rohwerte, alle anderen Dateien Bedeutungen.
 tokens.json ist die alte, flache Form. Werkstatt und Cockpit lesen sie noch.
@@ -56,13 +56,41 @@ def baue(ordner=here.parent/'tokens'):
     def block(sel,vals): return sel+'{'+''.join(f'--{k}:{v};' for k,v in vals.items())+'}\n'
     dark,light=({k:v[i] for g in ('color','glass') for k,v in flat[g].items()} for i in (0,1))
     rest={k:v for g in flat if g not in ('color','glass') for k,v in flat[g].items()}
-    out='/* Erzeugt aus tokens.json. Nicht von Hand aendern. */\n'
+    out='/* Erzeugt aus tokens/. Nicht von Hand aendern. */\n'
     out+=block(':root',{**dark,**rest})+'@media (prefers-color-scheme: light){'+block(':root:not([data-theme="dark"])',light).strip()+'}\n'
     out+=block(':root[data-theme="light"]',light)+block(':root[data-theme="dark"]',dark)
     return out,flat
 
+def tailwind(flat):
+    """Tailwind-Theme: macht aus Tokens Klassen wie bg-surface, text-muted, rounded-card, p-s4, text-title."""
+    z=[f'--color-{n}: var(--{n});' for g in ('color','glass') for n in flat[g]]
+    z+=[f"--radius-{n.removeprefix('radius-')}: var(--{n});" for n in flat['radius']]
+    z+=[f'--spacing-{n}: var(--{n});' for n in flat['space']]
+    z+=[f"--text-{n.removeprefix('fs-')}: var(--{n});" for g in ('size','shape') for n in flat[g] if n.startswith('fs-')]
+    # w-head heisst als Klasse font-heading, weil font-head schon die Schriftart ist
+    z+=[f"--font-weight-{'heading' if n=='w-head' else n.removeprefix('w-')}: var(--{n});" for g in ('font','shape') for n in flat[g] if n.startswith('w-')]
+    z+=['--font-sans: var(--font);','--font-head: var(--font-head);','--font-mono: var(--font-mono);']
+    z+=['--ease-base: var(--ease);','--ease-spring: var(--ease-spring);']
+    klassen=[re.sub(r'^--(font-weight|font|color|radius|spacing|text|ease)-',lambda m:('font' if 'font' in m[1] else m[1])+'-',x.split(':')[0]) for x in z]
+    if doppelt:={k for k in klassen if klassen.count(k)>1}: raise SystemExit('Tailwind-Klasse doppelt: '+', '.join(sorted(doppelt)))
+    return '/* Erzeugt aus tokens/. Nicht von Hand aendern. Nach tailwindcss und tokens.css importieren. */\n@theme inline reference {\n'+''.join(f'  {x}\n' for x in z)+'}\n'
+
+def skript(flat):
+    kopf='// Erzeugt aus tokens/. Nicht von Hand aendern.\n'
+    daten={g:{n:dict(zip(MODI,v)) if isinstance(v,list) else v for n,v in e.items()} for g,e in flat.items()}
+    j=json.dumps(daten,ensure_ascii=False,indent=2); namen=' | '.join(f'"{n}"' for e in flat.values() for n in e)
+    typ=re.sub(r': "(?:[^"\\]|\\.)*"',': string',j)
+    js=f'{kopf}export const tokens = {j};\n\nexport const cssVar = (name) => `var(--${{name}})`;\n'
+    dts=f'{kopf}export type TokenName = {namen};\n\n/** Farben haben je einen Wert für dark und light, alles andere einen. */\nexport declare const tokens: {typ};\n\n/** cssVar("accent") ergibt "var(--accent)" und folgt damit dem Modus. */\nexport declare const cssVar: (name: TokenName) => string;\n'
+    return js,dts
+
+def dateien():
+    """Alle erzeugten Dateien als {Pfad: Inhalt}."""
+    stil,flat=baue(); js,dts=skript(flat); alt=json.dumps(flat,ensure_ascii=False,indent=1)
+    return flat,{'src/tokens.css':stil,'src/tokens.json':alt,'paket/tokens.css':stil,'paket/tailwind.css':tailwind(flat),'paket/index.js':js,'paket/index.d.ts':dts}
+
 def schreibe():
-    stil,flat=baue()
-    (here/'tokens.css').write_text(stil)
-    (here/'tokens.json').write_text(json.dumps(flat,ensure_ascii=False,indent=1))
+    flat,alle=dateien()
+    for pfad,inhalt in alle.items():
+        ziel=here.parent/pfad; ziel.parent.mkdir(exist_ok=True); ziel.write_text(inhalt)
     return flat

@@ -1,0 +1,36 @@
+name: Tokens
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover tests
+      - run: python3 src/build.py
+
+  version:
+    name: Tag setzen, wenn die Version neu ist
+    if: github.event_name == 'push'
+    needs: pruefen
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          tag="v$(node -p "require('./package.json').version")"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "$tag gibt es schon"
+          else
+            git tag "$tag" && git push origin "$tag"
+          fi

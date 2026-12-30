@@ -1,0 +1,15 @@
+{
+  "name": "@erlenweg/design",
+  "version": "1.0.0",
+  "description": "Erlenweg Designsystem: Tokens als CSS, Tailwind-Theme und TypeScript",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "files": ["paket"],
+  "exports": {
+    ".": { "types": "./paket/index.d.ts", "default": "./paket/index.js" },
+    "./tokens.css": "./paket/tokens.css",
+    "./tailwind.css": "./paket/tailwind.css"
+  }
+}
